@@ -141,7 +141,7 @@ class Layer:
     def accuracy(self, gold):
         preds = np.argmax(self.prob, axis=1)
         err = 0.
-        for i in xrange(len(preds)):
+        for i in range(len(preds)):
             if preds[i] != gold[i]:
                 err+=1
         return 1-err/len(gold)
@@ -244,7 +244,7 @@ class Model:
             self.forward(self.X_train)
             self.train_log_loss[i] = self.loss(self.y_train)
             self.train_log_acc[i] = self.accuracy(self.y_train)
-            print "Epoch: {}, Train Acc: {}, Test Acc: {}".format(i, self.train_log_acc[i], self.test_log_acc[i])
+            print("Epoch: {}, Train Acc: {}, Test Acc: {}".format(i, self.train_log_acc[i], self.test_log_acc[i]))
 
             if n_iter > self.max_iter:
                 break
